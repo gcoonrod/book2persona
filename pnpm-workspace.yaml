@@ -1,0 +1,20 @@
+packages:
+  - "packages/*"
+  - "apps/*"
+
+# Approve build (postinstall) scripts only for trusted native deps.
+# esbuild backs tsup; its postinstall sets up the platform binary.
+allowBuilds:
+  esbuild: true
+
+# --- Supply-chain hardening ---
+# Wait 7 days (in minutes) before installing newly published versions, so
+# compromised/unstable releases are usually caught and pulled before we pick them up.
+minimumReleaseAge: 10080
+# Block transitive dependencies resolved from non-registry (git/tarball/etc.) sources.
+blockExoticSubdeps: true
+# Prevent a malicious update from downgrading these security settings.
+trustPolicy: no-downgrade
+# Named exceptions: packages that dropped provenance but are known-good (audit here).
+trustPolicyExclude:
+  - "chokidar@4.0.3"

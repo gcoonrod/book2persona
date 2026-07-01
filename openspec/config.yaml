@@ -1,0 +1,31 @@
+schema: spec-driven
+
+# Shown to AI when creating artifacts (proposals, specs, tasks).
+context: |
+  book2persona — a pnpm + Turborepo monorepo that ingests EPUB books and builds
+  conversational AI personas from their characters, to aid fan-fiction writing by
+  combining characters/settings and observing their interactions.
+
+  Tech stack:
+    - TypeScript (strict, ESM, "type": "module"), Node 24.
+    - pnpm workspaces + Turborepo. Packages in packages/*, apps in apps/*.
+    - Package scope @b2p/*. Shared code (types, config, logger) lives in @b2p/core.
+    - Tooling: Biome (lint + format), Vitest (test), tsup (build), zod (validation).
+    - Config is env-driven and validated via @b2p/core loadConfig() (fail-fast).
+
+  Planned LLM stack (DEFERRED until after a working prototype — do not scaffold yet):
+    - LangChain for orchestration; a LiteLLM proxy (OpenAI-compatible) as the model
+      gateway. All model calls will route through a single factory in @b2p/core, so
+      swapping models is a proxy config change, not an application code change.
+
+  Conventions for new changes:
+    - Each pipeline stage is its own package under packages/ (e.g. ingestion,
+      persona, chat), depending on @b2p/core. Runnable apps (CLI, etc.) go in apps/.
+    - Every package defines build (tsup), typecheck (tsc --noEmit), lint
+      (biome check), and test (vitest) scripts, wired into Turborepo.
+    - Keep units small and single-purpose with clear, well-typed interfaces.
+
+# Per-artifact rules (optional)
+# rules:
+#   proposal:
+#     - Always include a "Non-goals" section
